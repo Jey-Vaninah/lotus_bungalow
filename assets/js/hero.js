@@ -1,29 +1,23 @@
-const hero = document.querySelector('#hero-bg')
-const colors = ['#f33cfc', '#f33cfc']
-const SQUARES = 30000
 
-for(let i = 0; i < SQUARES; i++) {
-    const square = document.createElement('div')
-    square.classList.add('square')
+const hero = document.querySelector('#hero-bg');
 
-    square.addEventListener('mouseover', () => setColor(square))
+if (hero) {
+  const colors = ['#f33cfc', '#74bc44'];
+  const SQUARES = 800;
 
-    square.addEventListener('mouseout', () => removeColor(square))
+  for (let i = 0; i < SQUARES; i++) {
+    const square = document.createElement('div');
+    square.classList.add('square');
 
-    hero.appendChild(square)
-}
+    square.addEventListener('mouseenter', () => {
+      square.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+    });
 
+    square.addEventListener('mouseleave', () => {
+      square.style.background = 'transparent';
+    });
 
-function setColor(element) {
-    const color = getRandomColor()
-    element.style.background = color
-
-}
-
-function removeColor(element) {
-   element.style.background = 'transparent'
-}
-
-function getRandomColor() {
-    return colors[Math.floor(Math.random() * colors.length)]
+    hero.appendChild(square);
+  }
 }

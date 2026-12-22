@@ -132,12 +132,13 @@
   /**
    * Preloader
    */
-  let preloader = select('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
-    });
-  }
+ const removePreloader = () => {
+  const preloader = document.querySelector('#preloader');
+  if (preloader) preloader.remove();
+};
+
+window.addEventListener('load', removePreloader);
+setTimeout(removePreloader, 5000);
 
   /**
    * Animation on scroll
