@@ -40,6 +40,11 @@
         layoutMode: 'fitRows'
       });
 
+      // Images are lazy-loaded: re-layout the grid each time one finishes loading
+      bungalowContainer.querySelectorAll('img').forEach(img => {
+        if (!img.complete) img.addEventListener('load', () => bungalowIsotope.layout(), { once: true });
+      });
+
       let bungalowFilters = select('#bungalow-flters li', true);
 
       on('click', '#bungalow-flters li', function(e) {
